@@ -100,9 +100,9 @@ FOUNDER = {
     }
 
 UI = {
-    'en': {'label': '[ TEAM ]', 'title': 'Our team', 'founder': '[ FOUNDER ]'},
-    'ru': {'label': '[ КОМАНДА ]', 'title': 'Наша команда', 'founder': '[ ОСНОВАТЕЛЬ ]'},
-    'kk': {'label': '[ КОМАНДА ]', 'title': 'Біздің команда', 'founder': '[ НЕГІЗІН ҚАЛАУШЫ ]'},
+    'en': {'label': '[ TEAM ]', 'title': 'Our team'},
+    'ru': {'label': '[ КОМАНДА ]', 'title': 'Наша команда'},
+    'kk': {'label': '[ КОМАНДА ]', 'title': 'Біздің команда'},
 }
 
 PLUS = ('<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -131,7 +131,6 @@ def founder(page):
     return f'''<div class="founder">
 <div class="founder__photo" data-anim="fadein" data-anim-duration="2" data-anim-mobile="y"><img src="@/assets/img/team/{f['photo']}" alt="{esc(f['name'][lang])}" width="800" height="1000" loading="lazy"></div>
 <div class="founder__body">
-<p class="founder__label" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{UI[lang]['founder']}</p>
 <h2 class="founder__name grad-title" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(f['name'][lang])}</h2>
 <p class="founder__role">{esc(f['role'][lang])}</p>
 <p class="founder__text" data-anim="fadeinleft" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(f['text'][lang])}</p>
