@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import components as C  # noqa: E402
 import edits  # noqa: E402
+import seo  # noqa: E402
 import services as S  # noqa: E402
 import team  # noqa: E402
 import zero  # noqa: E402
@@ -251,20 +252,10 @@ def finalize(text, slug, lang):
     return text
 
 
-TITLES = {
-    'index': 'UBS', 'about-ubs': 'About us UBS', 'ubs-services': 'UBS services',
-    'it-outsourcing': 'IT Outsourcing & Technical Support', 'warranty-service': 'Warranty Service',
-    'service-support': 'Post-Warranty Service & Repair', 'delivery': 'Delivery',
-    'information-security': 'Information Security', 'our-partners': 'UBS partners',
-    'our-clients': 'UBS clients', 'contacts-ubs': 'Contacts',
-}
-DESCR = 'UBS Establishment — IT hardware, software and service support for business in Kazakhstan since 1996.'
-
-
 def write_page(page, css_files):
     lang, slug = page.lang, page.slug
-    title = S.SERVICES[slug][lang]['title'] if slug in S.SERVICES else page.t(TITLES[slug])
-    descr = page.t(DESCR)
+    title, descr = (htmllib.escape(x) for x in seo.SEO[slug][lang])
+    url = '%s/%s%s' % (SITE_URL, lang_root(lang), '' if slug == 'index' else slug + '/')
     alt = ''.join('<link rel="alternate" hreflang="%s" href="%s%s%s">' % (
         l, rel_prefix(slug, lang), lang_root(l), '' if slug == 'index' else slug + '/') for l in LANGS)
     css_links = ''.join('<link rel="stylesheet" href="@/assets/css/%s">' % c for c in css_files)
@@ -278,10 +269,17 @@ def write_page(page, css_files):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{descr}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="UBS Establishment">
+<link rel="canonical" href="{url}">
 <meta property="og:image" content="@/assets/img/37646362-3462Mask_group.png">
 <meta name="format-detection" content="telephone=no">
 {alt}
-<link rel="icon" href="@/favicon.ico" type="image/x-icon">
+<link rel="icon" href="@/favicon.ico" sizes="any">
+<link rel="icon" href="@/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="@/apple-touch-icon.png">
+<link rel="manifest" href="@/site.webmanifest">
+<meta name="theme-color" content="#00a0e3">
 <link rel="preload" href="@/assets/fonts/31623734-TRYGrtsk-MediumTera-.woff" as="font" type="font/woff" crossorigin>
 {css_links}
 </head>
@@ -317,6 +315,11 @@ def write_extras():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.write(''.join('  <url><loc>%s</loc></url>\n' % u for u in urls))
         f.write('</urlset>\n')
+    with open(os.path.join(DOCS, 'site.webmanifest'), 'w', encoding='utf8') as f:
+        json.dump({'name': 'UBS Establishment', 'short_name': 'UBS', 'start_url': '/', 'display': 'browser',
+                   'background_color': '#ffffff', 'theme_color': '#00a0e3',
+                   'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                             {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, f, indent=1)
     with open(os.path.join(DOCS, 'robots.txt'), 'w', encoding='utf8') as f:
         f.write('User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /v1/\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     with open(os.path.join(DOCS, '404.html'), 'w', encoding='utf8') as f:

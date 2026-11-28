@@ -12,6 +12,8 @@ Summary (details in CHANGES.md):
 """
 import html as htmllib
 import json
+
+import seo
 import re
 
 import components as C
@@ -118,8 +120,27 @@ _MEDIA = {'': None, '960': 'max-width:1199px', '640': 'max-width:959px',
 
 def before_zero(page, rec):
     """Edits on the Tilda source of a positioned block, before it is converted."""
+    mark_headings(page, rec)
     for label in LIFT_LABELS.get(page.slug, []):
         lift_label(rec, label)
+
+
+def mark_headings(page, rec):
+    """Texts listed in seo.HEADINGS become h1/h2/h3 (zero.py reads data-h)."""
+    keys = seo.HEADINGS.get(page.slug)
+    if not keys:
+        return
+    for el in rec.select('.t396__elem'):
+        if el.get('data-elem-type') != 'text':
+            continue
+        atom = el.select_one('.tn-atom')
+        if atom is not None and atom.get('href'):
+            continue
+        t = norm_text(el.get_text(' ')).lower()
+        for key, tag in keys.items():
+            if t == key or (t.startswith(key) and len(t) < 90 and not t[len(key)].isalnum()):
+                el['data-h'] = tag
+                break
 
 
 def lift_label(rec, label):
@@ -226,6 +247,10 @@ def on_zero(page, n, rec, html, css):
     lc = lift_css(rec, scope)
     if lc:
         css += '\n' + lc
+    if slug == 'index' and 'Licensed Software' in text and '<h1' not in html:
+        # the slider titles change, so the page heading is the company name, for readers only
+        html = re.sub(r'(<section[^>]*>)', lambda m: m.group(1) + '\n<h1 class="visually-hidden">%s</h1>'
+                      % htmllib.escape(seo.HOME_H1[page.lang]), html, count=1)
     if slug == 'index' and '+20' in text:
         html = team_arrow(page, html, css, scope)
         html = html.replace('UBS Establishment', FULL_NAME, 1)

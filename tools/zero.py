@@ -362,6 +362,9 @@ def convert(rec, ctx, scope_id, overrides=None):
                     attrs['class'] += ' is-center'
             body = re.sub(r'href="([^"]*)"', lambda m: 'href="%s"' % esc(ctx.link(m.group(1))), body)
             body = body.replace(' style="color: inherit"', '')
+            if el.get('data-h') and not href:
+                tag = el['data-h']
+                attrs['class'] += ' el--h'
             inner = '<%s class="a"%s>%s</%s>' % (tag, link_attr, body, tag)
         elif typ == 'image':
             img = el.select_one('img')
@@ -402,6 +405,14 @@ def convert(rec, ctx, scope_id, overrides=None):
             inner = '<div class="a"></div>'
         parts.append('<div%s>%s</div>' % (attrs_html(attrs), inner))
 
+    # headings come first in the document order of a block when an h3 precedes its h2
+    # (positions and z-index are explicit, so the order does not change the picture)
+    lvl = [int(m.group(1)) if m else 9 for m in (re.search(r'<h([1-6]) class="a"', x) for x in parts)]
+    if 3 in lvl:
+        first3 = lvl.index(3)
+        lead = [x for x, l in zip(parts[first3:], lvl[first3:]) if l < 3]
+        rest = [x for x, l in zip(parts[first3:], lvl[first3:]) if l >= 3]
+        parts = parts[:first3] + lead + rest
     zattrs = OrderedDict()
     zattrs['id'] = scope_id
     zattrs['class'] = 'z'

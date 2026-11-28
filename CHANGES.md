@@ -1,5 +1,16 @@
 # Изменения относительно сайта на Tilda
 
+## SEO: заголовки, title/description, favicon (28.11.2026)
+
+* На каждой странице один `h1`, разделы — `h2`, пункты внутри разделов — `h3` (на трёх языках).
+  Какие тексты блоков становятся заголовками — `HEADINGS` в `tools/seo.py`. На главной `h1`
+  скрыт визуально (полное название компании), заголовки слайдов и «Кто мы?» — `h2`.
+* У каждой страницы свои `<title>` и `meta description` на EN/RU/KK (`SEO` в `tools/seo.py`),
+  плюс `canonical` и `og:url` на домен ubsystem.kz.
+* Favicon из эмблемы логотипа: `favicon.ico` (16–64 px), `favicon-32.png`,
+  `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest`. Пересоздать —
+  `python3 tools/make_favicon.py`.
+
 ## Правки по документу «Website Design Comments Nov 2026» (28.11.2026)
 
 Предыдущая версия сохранена: git-тег `v1-2026-11-16`, ветка `site-v1` и копия для просмотра
