@@ -174,7 +174,7 @@ def service_hero(page, html, css, scope):
     card = BeautifulSoup(
         '<div class="el svc-card" data-anim="fadeinleft" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">'
         '<div class="svc-card__in"><h1 class="svc-card__title">%s</h1>%s'
-        '<a class="svc-card__btn" href="#popup:myform">%s</a></div></div>' % (title, body, label),
+        '</div></div>' % (title, body),
         'html.parser')
     sec.append(card)
     rules = []
@@ -212,7 +212,6 @@ def service_detail(page, rec):
 <span class="svc__circle" aria-hidden="true"></span>
 <div class="svc__grid">
 <div class="svc__head">
-<p class="svc__label" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{ui['label']}</p>
 <h2 class="svc__title grad-title" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(ui['how'])}</h2>
 </div>
 <div class="svc__img" style="background-image:url('{page.asset(img)}')" role="img" aria-label="{esc(d['title'])}"></div>

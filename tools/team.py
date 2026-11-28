@@ -1,24 +1,13 @@
 """Team list with expandable quotes (About page), as on the original Tilda page.
 
-Photos are optional: put a square photo (at least 240x240) into docs/assets/img/team/ and
-write its file name into 'photo'. A person with a photo gets a round portrait next to the name
-(80 px on computers, 72 on tablets, 56 on phones); people without a photo keep the plain layout.
-The current photos of the first four people are placeholders (stock / home page images).
+Client request (Nov 2026): the founder has his own block with a large photo; the team list
+shows names only (no photos), two columns paired as in the original design.
+Photos stay optional in the code ('photo'), but none are used now.
 """
 
 TEAM = [
     {
-        'id': 'safa-butrous', 'photo': 'safa-butrous.jpg',
-        'name': {'en': 'Safa Butrous', 'ru': 'Сафа Бутрус', 'kk': 'Сафа Бутрус'},
-        'role': {'en': 'Founder', 'ru': 'Основатель', 'kk': 'Негізін қалаушы'},
-        'text': {
-            'en': 'Safa Butrous founded UBS Establishment in 1996 with a clear vision and strong commitment to quality and trust. His leadership shaped the company into a leading name in Kazakhstan’s IT market. Today, UBS continues to follow his principles, focusing on innovation and sustainable growth.',
-            'ru': 'Сафа Бутрус основал UBS Establishment в 1996 году, сделав ставку на качество и доверие. Под его руководством компания стала одним из ведущих имён на IT-рынке Казахстана. Сегодня UBS продолжает следовать его принципам, уделяя особое внимание инновациям и устойчивому развитию.',
-            'kk': 'Сафа Бутрус UBS Establishment компаниясын 1996 жылы сапа мен сенімге басымдық бере отырып құрды. Оның басшылығымен компания Қазақстанның IT-нарығындағы жетекші есімдердің біріне айналды. Бүгінде UBS оның қағидаттарын ұстанып, инновация мен тұрақты дамуға ерекше назар аударады.',
-        },
-    },
-    {
-        'id': 'rula-haddad', 'photo': 'rula-haddad.jpg',
+        'id': 'rula-haddad', 'photo': None,
         'name': {'en': 'Rula Haddad', 'ru': 'Рула Хаддад', 'kk': 'Рула Хаддад'},
         'role': {'en': 'General Director', 'ru': 'Генеральный директор', 'kk': 'Бас директор'},
         'text': {
@@ -28,7 +17,7 @@ TEAM = [
         },
     },
     {
-        'id': 'samer-abu-laban', 'photo': 'samer-abu-laban.jpg',
+        'id': 'samer-abu-laban', 'photo': None,
         'name': {'en': 'Samer Abu-Laban', 'ru': 'Самер Абу-Лабан', 'kk': 'Самер Абу-Лабан'},
         'role': {'en': 'Site Division Manager', 'ru': 'Менеджер по инженерной модернизации проектов', 'kk': 'Жобаларды инженерлік жаңғырту жөніндегі менеджер'},
         'text': {
@@ -38,7 +27,7 @@ TEAM = [
         },
     },
     {
-        'id': 'yevgeniy-zaitsev', 'photo': 'yevgeniy-zaitsev.jpg',
+        'id': 'yevgeniy-zaitsev', 'photo': None,
         'name': {'en': 'Yevgeniy Zaitsev', 'ru': 'Евгений Зайцев', 'kk': 'Евгений Зайцев'},
         'role': {'en': 'Business Development Manager', 'ru': 'Менеджер по развитию бизнеса', 'kk': 'Бизнесті дамыту жөніндегі менеджер'},
         'text': {
@@ -99,10 +88,21 @@ TEAM = [
     },
 ]
 
+FOUNDER = {
+        'id': 'safa-butrous', 'photo': 'founder.jpg',
+        'name': {'en': 'Safa Butrous', 'ru': 'Сафа Бутрус', 'kk': 'Сафа Бутрус'},
+        'role': {'en': 'Founder', 'ru': 'Основатель', 'kk': 'Негізін қалаушы'},
+        'text': {
+            'en': 'Safa Butrous founded UBS Establishment in 1996 with a clear vision and strong commitment to quality and trust. His leadership shaped the company into a leading name in Kazakhstan’s IT market. Today, UBS continues to follow his principles, focusing on innovation and sustainable growth.',
+            'ru': 'Сафа Бутрус основал UBS Establishment в 1996 году, сделав ставку на качество и доверие. Под его руководством компания стала одним из ведущих имён на IT-рынке Казахстана. Сегодня UBS продолжает следовать его принципам, уделяя особое внимание инновациям и устойчивому развитию.',
+            'kk': 'Сафа Бутрус UBS Establishment компаниясын 1996 жылы сапа мен сенімге басымдық бере отырып құрды. Оның басшылығымен компания Қазақстанның IT-нарығындағы жетекші есімдердің біріне айналды. Бүгінде UBS оның қағидаттарын ұстанып, инновация мен тұрақты дамуға ерекше назар аударады.',
+        },
+    }
+
 UI = {
-    'en': {'label': '[ TEAM ]', 'title': 'Our team'},
-    'ru': {'label': '[ КОМАНДА ]', 'title': 'Наша команда'},
-    'kk': {'label': '[ КОМАНДА ]', 'title': 'Біздің команда'},
+    'en': {'label': '[ TEAM ]', 'title': 'Our team', 'founder': '[ FOUNDER ]'},
+    'ru': {'label': '[ КОМАНДА ]', 'title': 'Наша команда', 'founder': '[ ОСНОВАТЕЛЬ ]'},
+    'kk': {'label': '[ КОМАНДА ]', 'title': 'Біздің команда', 'founder': '[ НЕГІЗІН ҚАЛАУШЫ ]'},
 }
 
 PLUS = ('<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -125,18 +125,31 @@ def item(p, lang, suffix=''):
 </li>'''
 
 
+def founder(page):
+    lang = page.lang
+    f = FOUNDER
+    return f'''<div class="founder">
+<div class="founder__photo" data-anim="fadein" data-anim-duration="2" data-anim-mobile="y"><img src="@/assets/img/team/{f['photo']}" alt="{esc(f['name'][lang])}" width="800" height="1000" loading="lazy"></div>
+<div class="founder__body">
+<p class="founder__label" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{UI[lang]['founder']}</p>
+<h2 class="founder__name grad-title" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(f['name'][lang])}</h2>
+<p class="founder__role">{esc(f['role'][lang])}</p>
+<p class="founder__text" data-anim="fadeinleft" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(f['text'][lang])}</p>
+</div>
+</div>'''
+
+
 def accordion(page):
     lang = page.lang
-    ui = UI[lang]
-    # two independent columns on wide screens (as the original), one list in order on narrow ones
+    # two columns paired left / right as in the original design, one list in order on narrow screens
     left = ''.join(item(p, lang) for i, p in enumerate(TEAM) if i % 2 == 0)
     right = ''.join(item(p, lang) for i, p in enumerate(TEAM) if i % 2 == 1)
     single = ''.join(item(p, lang, '-m') for p in TEAM)
     return f'''<section class="team-acc" id="team">
 <span class="team-acc__rings" aria-hidden="true"></span>
 <div class="container">
-<p class="team-acc__label" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{ui['label']}</p>
-<h2 class="team-acc__title grad-title" data-anim="fadeinleft" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(ui['title'])}</h2>
+{founder(page)}
+<h2 class="visually-hidden">{esc(UI[lang]['title'])}</h2>
 <div class="acc acc--wide">
 <ul class="acc__col">{left}</ul>
 <ul class="acc__col">{right}</ul>

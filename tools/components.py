@@ -8,7 +8,7 @@ import re
 
 PHONE = '+7 (727) 250 34 34'
 PHONE_HREF = 'tel:+77272503434'
-EMAIL = 'ubs@ubsystem.kz'
+EMAIL = 'info@ubsystem.kz'
 # WhatsApp stays on the mobile number: a landline has no WhatsApp
 WHATSAPP = 'https://wa.me/77717999872'
 LINKEDIN = 'https://kz.linkedin.com/company/universal-business-systems-establishment'
@@ -21,7 +21,7 @@ NAV = [
     ('our-clients/', 'Our clients'),
     ('contacts-ubs/', 'Contacts'),
 ]
-LANG_LABEL = {'en': 'En', 'kk': 'Kaz', 'ru': 'Ru'}
+LANG_LABEL = {'en': 'Eng', 'kk': 'Kaz', 'ru': 'Rus'}
 LANG_NAME = {'en': 'English', 'kk': 'Қазақша', 'ru': 'Русский'}
 
 ICON_WHATSAPP = ('M50 100C77.6142 100 100 77.6142 100 50C100 22.3858 77.6142 0 50 0C22.3858 0 0 22.3858 0 50C0 77.6142 22.3858 100 50 100ZM69.7626 28.9928C64.6172 23.841 57.7739 21.0027 50.4832 21C35.4616 21 23.2346 33.2252 23.2292 48.2522C23.2274 53.0557 24.4823 57.7446 26.8668 61.8769L23 76L37.4477 72.2105C41.4282 74.3822 45.9107 75.5262 50.4714 75.528H50.4823C65.5029 75.528 77.7299 63.301 77.7363 48.2749C77.7408 40.9915 74.9089 34.1446 69.7626 28.9928ZM62.9086 53.9588C62.2274 53.6178 58.8799 51.9708 58.2551 51.7435C57.6313 51.5161 57.1766 51.4024 56.7228 52.0845C56.269 52.7666 54.964 54.2998 54.5666 54.7545C54.1692 55.2092 53.7718 55.2656 53.0915 54.9246C52.9802 54.8688 52.8283 54.803 52.6409 54.7217C51.6819 54.3057 49.7905 53.4855 47.6151 51.5443C45.5907 49.7382 44.2239 47.5084 43.8265 46.8272C43.4291 46.1452 43.7837 45.7769 44.1248 45.4376C44.3292 45.2338 44.564 44.9478 44.7987 44.662C44.9157 44.5194 45.0328 44.3768 45.146 44.2445C45.4345 43.9075 45.56 43.6516 45.7302 43.3049C45.7607 43.2427 45.7926 43.1776 45.8272 43.1087C46.0545 42.654 45.9409 42.2565 45.7708 41.9155C45.6572 41.6877 45.0118 40.1167 44.4265 38.6923C44.1355 37.984 43.8594 37.3119 43.671 36.8592C43.1828 35.687 42.6883 35.69 42.2913 35.6924C42.2386 35.6928 42.1876 35.6931 42.1386 35.6906C41.7421 35.6706 41.2874 35.667 40.8336 35.667C40.3798 35.667 39.6423 35.837 39.0175 36.5191C38.9773 36.5631 38.9323 36.6111 38.8834 36.6633C38.1738 37.4209 36.634 39.0648 36.634 42.2002C36.634 45.544 39.062 48.7748 39.4124 49.2411L39.415 49.2444C39.4371 49.274 39.4767 49.3309 39.5333 49.4121C40.3462 50.5782 44.6615 56.7691 51.0481 59.5271C52.6732 60.2291 53.9409 60.6475 54.9303 60.9612C56.5618 61.4796 58.046 61.4068 59.22 61.2313C60.5286 61.0358 63.2487 59.5844 63.8161 57.9938C64.3836 56.4033 64.3836 55.0392 64.2136 54.7554C64.0764 54.5258 63.7545 54.3701 63.2776 54.1395C63.1633 54.0843 63.0401 54.0247 62.9086 53.9588Z')
@@ -42,12 +42,29 @@ def social(size, color, cls='social'):
 
 def lang_links(page, cls):
     out = []
-    for l in ('en', 'kk', 'ru'):
+    for l in ('kk', 'ru', 'en'):  # client order: KAZ, RUS, ENG
         cur = ' aria-current="true"' if l == page.lang else ''
         out.append('<li><a class="%s" href="%s" hreflang="%s" lang="%s"%s>%s'
                    '<span class="visually-hidden"> — %s</span></a></li>' % (
                        cls, page.lang_urls[l], l, l, cur, LANG_LABEL[l], LANG_NAME[l]))
     return ''.join(out)
+
+
+def header_fix(html, page):
+    """Nov 2026: no "Consultation" button; "Contact us" moves into the blue button."""
+    m = re.search(r'<div class="el el--button e\d+"[^>]*><a class="a" href="([^"]*contacts-ubs/)">'
+                  r'<span class="btn__c"><span class="btn__t">([^<]*)</span>', html)
+    href, label = m.group(1), m.group(2)
+    if page.lang == 'en':
+        label = 'Contact Us'  # the original English label had a typo ("Contacts us")
+    html = re.sub(r'<div class="el el--button e\d+[^"]*"[^>]*><a class="a" href="[^"]*contacts-ubs/">.*?</div>\n?', '', html)
+    html = re.sub(r'<div class="el el--button (e\d+)"><a class="a" href="#popup:myform">(.*?)<span class="btn__t">[^<]*</span>',
+                  lambda x: '<div class="el el--button %s hdr-cta"><a class="a" href="%s">%s<span class="btn__t">%s</span>' % (
+                      x.group(1), href, x.group(2), label), html, count=1)
+    html = re.sub(r'<div class="el el--button (e\d+)"><a class="a" href="#language">',
+                  r'<div class="el el--button \1 hdr-lang"><a class="a" href="#language">', html, count=1)
+    assert 'hdr-cta' in html and 'hdr-lang' in html
+    return html
 
 
 def header_extras(html, page):
@@ -61,8 +78,7 @@ def burger(page):
     items = ''.join('<li><a class="menu__link" href="@@/%s">%s</a></li>' % (href, page.t(label))
                     for href, label in [
                         ('about-ubs/', 'ABOUT US'), ('ubs-services/', 'OUR SERVICES'),
-                        ('our-partners/', 'OUR PARTNERS'), ('our-clients/', 'OUR CLIENTS'),
-                        ('contacts-ubs/', 'Contacts us')])
+                        ('our-partners/', 'OUR PARTNERS'), ('our-clients/', 'OUR CLIENTS')])
     return f'''<div id="site-menu" class="menu" hidden aria-label="{page.t('Menu')}" role="dialog" aria-modal="true">
 <div class="menu__panel">
 <button type="button" class="menu__close" aria-label="{page.t('Close menu')}"><span></span><span></span></button>
@@ -70,7 +86,7 @@ def burger(page):
 <div class="menu__bottom">
 <p class="menu__descr">{page.t('Universal business systems establishment')}<br>ISO 9001-2009</p>
 {social(32, '#00a0e3', 'social social--menu')}
-<a class="menu__btn" href="#popup:myform" data-menu-close><span class="icon-arrow" aria-hidden="true"></span>{page.t('Consultation')}</a>
+<a class="menu__btn" href="@@/contacts-ubs/"><span class="icon-arrow" aria-hidden="true"></span>{'Contact Us' if page.lang == 'en' else page.t('Contacts us')}</a>
 <ul class="menu__langs">{lang_links(page, 'menu__lang')}</ul>
 </div>
 </div>
@@ -93,9 +109,11 @@ def popup(page):
 <div class="popup__box">
 <div class="popup__inner">
 <h2 class="popup__title" id="popup-title">{page.t('Request for a consultation')}</h2>
+<p class="popup__to" hidden>{page.t('To:')} <span class="popup__to-name"></span></p>
 <p class="popup__descr">{page.t('Simply enter your contact details, and we will get in touch with you.')}</p>
 <form class="zf js-form popup__form" action="send.php" method="post" novalidate>
 <input type="hidden" name="form" value="popup">
+<input type="hidden" name="to" value="">
 {inputs}
 <input type="text" name="website" class="zf__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit" class="zf__btn popup__submit">{page.t('Submit')}</button>
@@ -280,36 +298,31 @@ def clients(page, rec):
 </section>'''
 
 
-# CEO + sales department for the Contacts page (client request).
-# Personal phones / e-mails were not supplied yet: fill them in here and rebuild.
+# Sales department and service center (Contacts page). Each card opens the request form
+# addressed to that person: the key goes to send.php, which maps it to the e-mail (RECIPIENTS there).
 LANDLINE = None  # e.g. ('+7 727 000 00 00', 'tel:+77270000000')
 TEAM = [
-    {'name': 'Rula Haddad', 'role': 'General Director', 'phone': None, 'email': None},
-    {'name': 'Samer Abu-Laban', 'role': 'Site Division Manager', 'phone': None, 'email': None},
-    {'name': 'Yevgeniy Zaitsev', 'role': 'Business Development Manager', 'phone': None, 'email': None},
-    {'name': 'Olesya Neb', 'role': 'Sales Manager, 1st Category', 'phone': None, 'email': None},
-    {'name': 'Nelya Saidova', 'role': 'Sales Manager', 'phone': None, 'email': None},
-    {'name': 'Anatoly Amurin', 'role': 'Sales Manager', 'phone': None, 'email': None},
+    {'key': 'samer', 'name': 'Samer Abu-Laban', 'role': 'Site Division Manager'},
+    {'key': 'yevgeniy', 'name': 'Yevgeniy Zaitsev', 'role': 'Business Development Manager'},
+    {'key': 'olesya', 'name': 'Olesya Neb', 'role': 'Sales Manager, 1st Category'},
+    {'key': 'nelya', 'name': 'Nelya Saidova', 'role': 'Sales Manager'},
+    {'key': 'anatoliy', 'name': 'Anatoly Amurin', 'role': 'Sales Manager'},
+    {'key': 'irina', 'name': 'Irina Volgina', 'role': 'Service Manager'},
 ]
 
 
 def team(page):
     cards = []
     for p in TEAM:
-        lines = []
-        if p['phone']:
-            lines.append('<a href="tel:%s">%s</a>' % (re.sub(r'[^\d+]', '', p['phone']), p['phone']))
-        if p['email']:
-            lines.append('<a href="mailto:%s">%s</a>' % (p['email'], p['email']))
-        contact = ('<p class="team__contacts">%s</p>' % '<br>'.join(lines)) if lines else (
-            '<a class="team__btn" href="#popup:myform"><span class="icon-arrow" aria-hidden="true"></span>%s</a>'
-            % page.t('Contact'))
-        cards.append('<li class="team__item"><h3 class="team__name">%s</h3><p class="team__role">%s</p>%s</li>' % (
-            page.t(p['name']), page.t(p['role']), contact))
+        name = page.t(p['name'])
+        cards.append(
+            '<li class="team__item"><h3 class="team__name">%s</h3><p class="team__role">%s</p>'
+            '<a class="team__btn" href="#popup:myform" data-to="%s" data-to-name="%s">'
+            '<span class="icon-arrow" aria-hidden="true"></span>%s</a></li>' % (
+                name, page.t(p['role']), p['key'], name, page.t('Contact')))
     return f'''<section class="team">
 <div class="container">
-<p class="team__label">{page.t('[ TEAM ]')}</p>
-<h2 class="team__title grad-title">{page.t('Management and sales department')}</h2>
+<h2 class="team__title grad-title">{page.t('Sales Department and Service Center')}</h2>
 <ul class="team__grid">{''.join(cards)}</ul>
 </div>
 </section>'''

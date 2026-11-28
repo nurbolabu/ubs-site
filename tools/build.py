@@ -173,6 +173,7 @@ def build_page(slug, src, lang, shared_css):
             src_rec = rec
             if rec_edit.get('patch'):
                 rec_edit['patch'](rec, page)
+            edits.before_zero(page, rec)
             html, css = zero.convert(src_rec, ctx, scope, rec_edit)
             is_header = art.get('data-artboard-pos') == 'fixed'
             if lang != 'en' and not is_header:
@@ -185,6 +186,7 @@ def build_page(slug, src, lang, shared_css):
                 # the frosted background bar of the header (used by the phone header behaviour)
                 for cls in re.findall(r'#%s \.(e\d+)\{[^}]*backdrop-filter' % scope, css):
                     html = re.sub(r'class="el el--shape %s"' % cls, 'class="el el--shape %s hdr-bg"' % cls, html)
+                html = C.header_fix(html, page)
                 html = C.header_extras(html, page)
                 header_done = True
             key = rid
@@ -316,7 +318,7 @@ def write_extras():
         f.write(''.join('  <url><loc>%s</loc></url>\n' % u for u in urls))
         f.write('</urlset>\n')
     with open(os.path.join(DOCS, 'robots.txt'), 'w', encoding='utf8') as f:
-        f.write('User-agent: *\nAllow: /\nDisallow: /send.php\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
+        f.write('User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /v1/\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     with open(os.path.join(DOCS, '404.html'), 'w', encoding='utf8') as f:
         f.write('''<!DOCTYPE html>
 <html lang="en">

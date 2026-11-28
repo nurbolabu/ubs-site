@@ -11,6 +11,7 @@ Summary (details in CHANGES.md):
   * Mentions of certified service / audit of telecom systems / "over 32 specialists" removed.
 """
 import html as htmllib
+import json
 import re
 
 import components as C
@@ -71,14 +72,126 @@ def replace_text(text):
     return text
 
 
+# Nov 2026 comments: the "Request a Consultation" section is removed from these pages
+_REQUEST_FORM = {
+    'index': '2620252603', 'ubs-services': '3350073003', 'it-outsourcing': '2765811503',
+    'warranty-service': '2767207103', 'service-support': '2767265203', 'delivery': '2767381003',
+    'information-security': '2767440403', 'contacts-ubs': '3403001403',
+}
 EDITS = {
-    # Founder section removed: Safa Butrous is the first person of the team list
+    # Tilda founder block replaced by team.founder() (large photo + text), shown before the team list
     'about-ubs': {'skip': {'2626429403'}},
     # Certified Service Center card removed from the services page
     'ubs-services': {'skip': {'3350072703'}},
-    # CEO + sales department after the contact card
+    # Sales department and service center after the contact card
     'contacts-ubs': {'after_block': {'554': C.team}},
 }
+for _slug, _rid in _REQUEST_FORM.items():
+    EDITS.setdefault(_slug, {}).setdefault('skip', set()).add(_rid)
+
+# Bracket labels removed (Nov 2026); the title and text under them move up into their place
+LIFT_LABELS = {
+    'index': ['[ ABOUT US ]'],
+    'about-ubs': ['[ COMPANY ]'],
+    'delivery': ['[ PROCESS ]'],
+    'information-security': ['[ PROCESS ]'],
+}
+_DROP = 'zzdropzz'
+_RES = ['', '960', '640', '480', '320']
+
+
+def _attr(el, name, res):
+    """Tilda value of a field at a resolution, falling back to the larger resolutions."""
+    for r in _RES[:_RES.index(res) + 1][::-1]:
+        v = el.get('data-field-%s%s-value' % (name, '-res-%s' % r if r else ''))
+        if v not in (None, ''):
+            try:
+                return float(v)
+            except ValueError:
+                return None
+    return None
+
+
+_MEDIA = {'': None, '960': 'max-width:1199px', '640': 'max-width:959px',
+          '480': 'max-width:639px', '320': 'max-width:479px'}
+
+
+def before_zero(page, rec):
+    """Edits on the Tilda source of a positioned block, before it is converted."""
+    for label in LIFT_LABELS.get(page.slug, []):
+        lift_label(rec, label)
+
+
+def lift_label(rec, label):
+    """Plan the move: new tops (per element number and resolution) are stored on the record and
+    written as CSS overrides after conversion (positions come from Tilda's CSS, element N = eN)."""
+    elems = rec.select('.t396__elem')
+    lab = None
+    for el in elems:
+        if el.get('data-elem-type') == 'text' and norm_text(el.get_text(' ')) == label:
+            lab = el
+    if lab is None:
+        return
+    art = rec.select_one('.t396__artboard')
+    num = {id(el): i + 1 for i, el in enumerate(elems)}
+    tops = {id(el): {r: _attr(el, 'top', r) for r in _RES} for el in elems}
+    lefts = {id(el): {r: _attr(el, 'left', r) for r in _RES} for el in elems}
+    plan = {'tops': {}, 'heights': {}}
+    for r in _RES:
+        lt, ll = tops[id(lab)][r], lefts[id(lab)][r]
+        if lt is None or ll is None:
+            continue
+        below = [el for el in elems if el is not lab and tops[id(el)][r] is not None and tops[id(el)][r] > lt]
+        col = [el for el in below if lefts[id(el)][r] is not None and abs(lefts[id(el)][r] - ll) <= 5]
+        if not col:
+            continue
+        d = min(tops[id(el)][r] for el in col) - lt
+        stacked = r in ('640', '480', '320')
+        for el in below:
+            if stacked or (el.get('data-elem-type') == 'text' and lefts[id(el)][r] is not None and lefts[id(el)][r] >= ll - 5):
+                plan['tops'].setdefault(num[id(el)], {})[r] = tops[id(el)][r] - d
+        if stacked and art is not None:
+            for rr in _RES[:_RES.index(r) + 1][::-1]:
+                v = art.get('data-artboard-height' + ('-res-%s' % rr if rr else ''))
+                if v:
+                    plan['heights'][r] = float(v) - d
+                    break
+    rec['data-lift'] = json.dumps(plan)
+    # the label itself is dropped after conversion (keeps the element numbering of the block)
+    atom = lab.select_one('.tn-atom') or lab
+    atom.string = _DROP
+
+
+def lift_css(rec, scope):
+    if not rec.get('data-lift'):
+        return ''
+    plan = json.loads(rec['data-lift'])
+    out = []
+    for r in _RES:  # every resolution written explicitly, in cascade order
+        rules = []
+        for n, by_res in plan['tops'].items():
+            # effective new top at this resolution: own value or the nearest larger one
+            for rr in _RES[:_RES.index(r) + 1][::-1]:
+                if rr in by_res:
+                    rules.append('%s .e%s{top:%dpx}' % (scope, n, round(by_res[rr])))
+                    break
+        if r in plan['heights']:
+            rules.append('%s{height:%dpx}' % (scope, round(plan['heights'][r])))
+        if rules:
+            out.append('@media (%s){%s}' % (_MEDIA[r], ''.join(rules)) if _MEDIA[r] else ''.join(rules))
+    return '\n'.join(out)
+
+
+FULL_NAME = 'Universal Business Systems Establishment (UBS Establishment)'
+HOME_AVATARS = [  # left to right: the three round photos in "Who we are"
+    ('36623839-lifestyle-people-emo.jpg', 'home-safa.jpg', 'Safa Butrous'),
+    ('33646533-expressive-redhead-b.jpg', 'home-rula.jpg', 'Rula Haddad'),
+    ('35316530-young-bearded-man-wi.jpg', 'home-samer.jpg', 'Samer Abu-Laban'),
+]
+
+
+def _drop_marked(html):
+    return re.sub(r'<div class="el el--text e\d+"[^>]*><div class="a">%s</div></div>\n?' % _DROP, '', html)
 
 
 def get(slug):
@@ -109,8 +222,21 @@ def on_zero(page, n, rec, html, css):
     slug = page.slug
     scope = '#' + re.search(r'<section id="([^"]+)"', html).group(1)
     text = rec.get_text(' ')
+    html = _drop_marked(html)
+    lc = lift_css(rec, scope)
+    if lc:
+        css += '\n' + lc
     if slug == 'index' and '+20' in text:
         html = team_arrow(page, html, css, scope)
+        html = html.replace('UBS Establishment', FULL_NAME, 1)
+        for old, new, who in HOME_AVATARS:
+            html = re.sub(r'src="([^"]*/)?assets/img/%s"' % re.escape(old),
+                          lambda m: 'src="%sassets/img/team/%s" alt="%s"' % (m.group(1) or '', new, page.t(who)), html)
+    if slug == 'about-ubs' and 'ABOUT UBS' in text.upper() and 'Since its establishment' in text:
+        html = html.replace('UBS Establishment', FULL_NAME, 1)
+    if slug == 'ubs-services' and 'REACH YOUR LOCAL MANAGER' in text:
+        html = html.replace('href="#popup:myform"', 'href="mailto:service@ubsystem.kz"')
+        html = re.sub(r'<div class="el el--text e\d+"[^>]*><div class="a">\[0\d\]</div></div>\n?', '', html)
     if slug == 'about-ubs' and 'Safa Butrous' in text:
         html, css = founder_photo(page, html, css, scope)
     if n == 0 and (slug in S.SERVICES or slug in ('delivery', 'information-security')):

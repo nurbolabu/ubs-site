@@ -6,8 +6,17 @@
  */
 declare(strict_types=1);
 
-const MAIL_TO   = 'ubs@ubsystem.kz';           // recipient(s), comma separated
-const MAIL_FROM = 'ubs@ubsystem.kz';           // must be a real mailbox of ubsystem.kz on the same hosting
+const MAIL_TO   = 'info@ubsystem.kz';          // general requests
+// Contacts page: each employee card sends to its own address (key comes from the form)
+const RECIPIENTS = [
+    'samer'    => 'samer@ubsystem.kz',
+    'yevgeniy' => 'yevgeniyz@ubsystem.kz',
+    'olesya'   => 'olesya@ubsystem.kz',
+    'nelya'    => 'nelya@ubsystem.kz',
+    'anatoliy' => 'anatoliy@ubsystem.kz',
+    'irina'    => 'irina@ubsystem.kz',
+];
+const MAIL_FROM = 'info@ubsystem.kz';          // must be a real mailbox of ubsystem.kz on the same hosting
 const SITE_NAME = 'UBS website';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -44,6 +53,9 @@ $phone   = field('phone', 40);
 $company = field('company', 160);
 $page    = field('page', 300);
 $lang    = field('lang', 5);
+$toKey   = field('to', 20);
+// only known keys: the address itself never comes from the browser
+$mailTo  = RECIPIENTS[$toKey] ?? MAIL_TO;
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     reply(false, 'email');
@@ -53,6 +65,7 @@ if ($name === '' && $company === '') {
 }
 
 $rows = [
+    'To'      => $mailTo,
     'Name'    => $name,
     'Company' => $company,
     'E-mail'  => $email,
@@ -78,7 +91,7 @@ $headers = implode("\r\n", [
     'Content-Transfer-Encoding: 8bit',
 ]);
 
-$sent = @mail(MAIL_TO, $subject, $body, $headers, '-f' . MAIL_FROM);
+$sent = @mail($mailTo, $subject, $body, $headers, '-f' . MAIL_FROM);
 if (!$sent) {
     reply(false, 'mail');
 }

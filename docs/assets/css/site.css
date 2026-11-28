@@ -351,3 +351,44 @@ html[lang="ru"] .acc__text,html[lang="kk"] .acc__text{-webkit-hyphens:auto;hyphe
 .el.team-more .a:hover{background-color:#00a0e3!important}
 .el.team-more .a:hover .team-more__in{transform:translateX(2px);transition:transform .2s}
 .team-acc{scroll-margin-top:70px}
+
+/* ===== Nov 2026 comments ===== */
+/* Footer: the four columns spread with equal gaps between them */
+.footer__grid{display:flex;justify-content:space-between;column-gap:40px}
+.footer__col--pages{margin-left:0}
+@media (max-width:959px){.footer__grid{display:grid;grid-template-columns:repeat(2,1fr);row-gap:30px}}
+@media (max-width:420px){.footer__grid{grid-template-columns:1fr}}
+
+/* About: founder block — large photo next to his words */
+.team-acc{padding-top:90px}
+.founder{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:70px;align-items:center;margin-bottom:80px}
+.founder__photo{position:relative}
+.founder__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 30px 70px rgba(0,96,136,.16)}
+.founder__label{margin-bottom:18px;color:#26262b;font:400 12px/1.5 Arial,sans-serif}
+.founder__name{margin-bottom:10px;font-size:70px;line-height:1;letter-spacing:-1px;text-transform:uppercase}
+.founder__role{margin-bottom:28px;color:#26262b;font:400 14px/1.5 Arial,sans-serif;text-transform:uppercase}
+.founder__text{max-width:560px;color:#26262b;font:400 16px/1.7 'Montserrat',Arial,sans-serif;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:1199px){.founder{gap:50px}.founder__name{font-size:52px}}
+@media (max-width:959px){
+  .team-acc{padding-top:60px}
+  .founder{grid-template-columns:1fr;gap:32px;margin-bottom:50px}
+  .founder__photo{max-width:420px}
+  .founder__name{font-size:44px}
+}
+@media (max-width:639px){
+  .team-acc{padding-top:45px}
+  .founder__photo{max-width:none}
+  .founder__name{font-size:34px}
+  .founder__text{font-size:14px}
+}
+
+/* Contacts: the request form names the person it goes to */
+.popup__to{margin:-6px 0 14px;color:#fff;font:600 14px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.popup__to[hidden]{display:none}
+
+/* Partners: list bullets in the site blue, as on the other pages */
+.el--text li::marker{color:#00a0e3}
+/* long single words (KK "ҚҰНДЫЛЫҚТАР") fit on phones */
+@media (max-width:639px){.values__title{font-size:clamp(22px,7.6vw,34px);overflow-wrap:anywhere}}
+/* 960-1199 px: the globe stayed outside the 960 px grid (cut off below 1024 px) */
+@media (min-width:960px) and (max-width:1199px){header.z .el.hdr-lang{left:calc(50% + 416px)!important}header.z .el.hdr-cta{left:calc(50% + 248px)!important}}

@@ -8,9 +8,9 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var docLang = document.documentElement.lang || 'en';
   var T = {
-    en: { sent: 'Thank you! We will contact you shortly.', error: 'Sending failed. Please try again or write to ubs@ubsystem.kz', required: 'Please fill in this field', email: 'Please enter a valid email' },
-    ru: { sent: 'Спасибо! Мы скоро свяжемся с вами.', error: 'Не удалось отправить. Попробуйте ещё раз или напишите на ubs@ubsystem.kz', required: 'Заполните это поле', email: 'Укажите корректный email' },
-    kk: { sent: 'Рақмет! Біз сізбен жақын арада хабарласамыз.', error: 'Жіберу мүмкін болмады. Қайталап көріңіз немесе ubs@ubsystem.kz поштасына жазыңыз', required: 'Осы өрісті толтырыңыз', email: 'Дұрыс email енгізіңіз' }
+    en: { sent: 'Thank you! We will contact you shortly.', error: 'Sending failed. Please try again or write to info@ubsystem.kz', required: 'Please fill in this field', email: 'Please enter a valid email' },
+    ru: { sent: 'Спасибо! Мы скоро свяжемся с вами.', error: 'Не удалось отправить. Попробуйте ещё раз или напишите на info@ubsystem.kz', required: 'Заполните это поле', email: 'Укажите корректный email' },
+    kk: { sent: 'Рақмет! Біз сізбен жақын арада хабарласамыз.', error: 'Жіберу мүмкін болмады. Қайталап көріңіз немесе info@ubsystem.kz поштасына жазыңыз', required: 'Осы өрісті толтырыңыз', email: 'Дұрыс email енгізіңіз' }
   }[docLang] || {};
 
   function screenRes() {
@@ -340,7 +340,16 @@
       popup.hidden = false;
       requestAnimationFrame(function () { popup.classList.add('is-open'); });
       document.body.classList.add('no-scroll');
-      var f = $('input:not([tabindex="-1"])', popup);
+      // a contact card opens the form addressed to that person; other buttons to the company
+      var link = e && e.currentTarget && e.currentTarget.getAttribute ? e.currentTarget : null;
+      var key = link ? link.getAttribute('data-to') || '' : '';
+      var to = $('input[name="to"]', popup), line = $('.popup__to', popup);
+      if (to) to.value = key;
+      if (line) {
+        line.hidden = !key;
+        $('.popup__to-name', line).textContent = key ? link.getAttribute('data-to-name') : '';
+      }
+      var f = $('.popup__input', popup);
       setTimeout(function () { if (f) f.focus(); }, 300);
     }
     function close() {
@@ -694,6 +703,49 @@
     });
   }
 
+  /* ---------- Header: menu items centred with equal gaps between the logo and the button ---------- */
+  function initNavLayout() {
+    var hdr = $('header.z');
+    if (!hdr) return;
+    var logo = $('.el--logo', hdr), cta = $('.el.hdr-cta', hdr);
+    if (!logo || !cta) return;
+    var items = $$('.el--button', hdr).filter(function (el) {
+      var a = $('a', el);
+      return el !== cta && !el.classList.contains('is-anim-hidden') && a &&
+        !/#(language|menuopen)/.test(a.getAttribute('href') || '');
+    });
+    function twin(el) {  // hover copy of the same link (Tilda keeps two elements per item)
+      var href = $('a', el).getAttribute('href');
+      return $$('.el--button.is-anim-hidden', hdr).filter(function (x) { return $('a', x).getAttribute('href') === href; })[0];
+    }
+    function layout() {
+      items.forEach(function (el) { el.style.left = ''; var t = twin(el); if (t) t.style.left = ''; });
+      if (window.innerWidth < 960) return;
+      var h = hdr.getBoundingClientRect();
+      var start = $('img', logo).getBoundingClientRect().right - h.left;
+      var end = cta.getBoundingClientRect().left - h.left;
+      var list = items.map(function (el) {
+        var r = el.getBoundingClientRect(), t = $('.btn__t', el).getBoundingClientRect();
+        return { el: el, x: r.left, off: t.left - r.left, w: t.width };
+      }).sort(function (a, b) { return a.x - b.x; });
+      var total = list.reduce(function (sum, i) { return sum + i.w; }, 0);
+      var gap = (end - start - total) / (list.length + 1);
+      if (gap < 12) return;  // not enough room: keep the design positions
+      var x = start + gap;
+      list.forEach(function (i) {
+        var left = Math.round(x - i.off) + 'px';
+        i.el.style.left = left;
+        var t = twin(i.el);
+        if (t) t.style.left = left;
+        x += i.w + gap;
+      });
+    }
+    layout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    window.addEventListener('load', layout);
+    window.addEventListener('resize', layout);
+  }
+
   function initScrolled() {
     var on = false;
     function check() {
@@ -706,6 +758,7 @@
 
   function init() {
     initScrolled();
+    initNavLayout();
     initAccordion();
     initReflow();
     initAppear();
