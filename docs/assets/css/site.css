@@ -391,6 +391,8 @@ html[lang="ru"] .acc__text,html[lang="kk"] .acc__text{-webkit-hyphens:auto;hyphe
 @media (max-width:639px){.values__title{font-size:clamp(22px,7.6vw,34px);overflow-wrap:anywhere}}
 /* 960-1199 px: the globe stayed outside the 960 px grid (cut off below 1024 px) */
 @media (min-width:960px) and (max-width:1199px){header.z .el.hdr-lang{left:calc(50% + 416px)!important}header.z .el.hdr-cta{left:calc(50% + 248px)!important}}
+/* 1200–1305 px: the globe of the 1200 layout ran past the right edge — pin it 20 px from the edge, button next to it */
+@media (min-width:1200px) and (max-width:1305px){header.z .el.hdr-lang{left:calc(100% - 64px)!important}header.z .el.hdr-cta{left:calc(100% - 233px)!important}}
 
 /* Zero Block texts marked as headings (seo.HEADINGS): sizes come from the block styles */
 .el>h1.a,.el>h2.a,.el>h3.a{margin:0;font-size:inherit;font-weight:inherit}
