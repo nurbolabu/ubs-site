@@ -258,7 +258,7 @@ def write_page(page, css_files):
     url = '%s/%s%s' % (SITE_URL, lang_root(lang), '' if slug == 'index' else slug + '/')
     alt = ''.join('<link rel="alternate" hreflang="%s" href="%s%s%s">' % (
         l, rel_prefix(slug, lang), lang_root(l), '' if slug == 'index' else slug + '/') for l in LANGS)
-    css_links = ''.join('<link rel="stylesheet" href="@/assets/css/%s">' % c for c in css_files)
+    css_links = ''.join('<link rel="stylesheet" href="@/assets/css/%s?v=%s">' % (c, VER) for c in css_files)
     doc = f'''<!DOCTYPE html>
 <html lang="{lang}" data-root="@/">
 <head>
@@ -295,7 +295,7 @@ def write_page(page, css_files):
         doc += '<main id="main">\n' + body
     doc = doc.replace('<footer', '</main>\n<footer', 1) if '<footer' in doc else doc + '\n</main>'
     doc += '\n' + '\n'.join(page.after)
-    doc += '\n<script src="@/assets/js/site.js" defer></script>\n</body>\n</html>\n'
+    doc += '\n<script src="@/assets/js/site.js?v=' + VER + '" defer></script>\n</body>\n</html>\n'
     out_dir = os.path.join(DOCS, lang_root(lang), '' if slug == 'index' else slug)
     os.makedirs(out_dir, exist_ok=True)
     doc = finalize(doc, slug, lang)
@@ -303,6 +303,8 @@ def write_page(page, css_files):
         f.write(doc)
 
 
+# build stamp on CSS/JS links: browsers fetch fresh files after every upload
+VER = __import__('time').strftime('%Y%m%d%H%M')
 SITE_URL = 'https://ubsystem.kz'  # production domain (used in sitemap.xml / robots.txt)
 
 
@@ -391,6 +393,28 @@ def main():
                   ensure_ascii=False, indent=1)
         print('missing %s translations: %d' % (lang, len(miss)))
     print('built', len(built), 'pages')
+    make_upload_zip()
+
+
+def make_upload_zip():
+    """dist/ubsystem.kz.zip: the site for the hosting (docs/ without v1/ and system files)."""
+    import zipfile
+    dist = os.path.join(ROOT, 'dist')
+    os.makedirs(dist, exist_ok=True)
+    out = os.path.join(dist, 'ubsystem.kz.zip')
+    n = 0
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+        for root, dirs, files in os.walk(DOCS):
+            rel = os.path.relpath(root, DOCS)
+            if rel.split(os.sep)[0] == 'v1':
+                dirs[:] = []
+                continue
+            for f in files:
+                if f in ('.DS_Store', '.nojekyll'):
+                    continue
+                z.write(os.path.join(root, f), os.path.normpath(os.path.join(rel, f)))
+                n += 1
+    print('upload archive:', os.path.relpath(out, ROOT), n, 'files')
 
 
 if __name__ == '__main__':

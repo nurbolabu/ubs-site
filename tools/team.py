@@ -148,7 +148,7 @@ def accordion(page):
 <span class="team-acc__rings" aria-hidden="true"></span>
 <div class="container">
 {founder(page)}
-<h2 class="visually-hidden">{esc(UI[lang]['title'])}</h2>
+<h2 class="team-acc__title grad-title" data-anim="fadeinright" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">{esc(UI[lang]['title'])}</h2>
 <div class="acc acc--wide">
 <ul class="acc__col">{left}</ul>
 <ul class="acc__col">{right}</ul>

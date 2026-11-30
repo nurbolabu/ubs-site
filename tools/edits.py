@@ -205,9 +205,9 @@ def lift_css(rec, scope):
 
 FULL_NAME = 'Universal Business Systems Establishment (UBS Establishment)'
 HOME_AVATARS = [  # left to right: the three round photos in "Who we are"
-    ('36623839-lifestyle-people-emo.jpg', 'home-safa.jpg', 'Safa Butrous'),
+    ('36623839-lifestyle-people-emo.jpg', 'home-samer.jpg', 'Samer Abu-Laban'),
     ('33646533-expressive-redhead-b.jpg', 'home-rula.jpg', 'Rula Haddad'),
-    ('35316530-young-bearded-man-wi.jpg', 'home-samer.jpg', 'Samer Abu-Laban'),
+    ('35316530-young-bearded-man-wi.jpg', 'home-andrey.jpg', 'Andrey Ilchenko'),
 ]
 
 
@@ -255,12 +255,11 @@ def on_zero(page, n, rec, html, css):
         html = team_arrow(page, html, css, scope)
         html = html.replace('UBS Establishment', FULL_NAME, 1)
         for old, new, who in HOME_AVATARS:
-            html = re.sub(r'src="([^"]*/)?assets/img/%s"' % re.escape(old),
+            html = re.sub(r'src="([^"]*/)?assets/img/%s"(?: alt="[^"]*")?' % re.escape(old),
                           lambda m: 'src="%sassets/img/team/%s" alt="%s"' % (m.group(1) or '', new, page.t(who)), html)
     if slug == 'about-ubs' and 'ABOUT UBS' in text.upper() and 'Since its establishment' in text:
         html = html.replace('UBS Establishment', FULL_NAME, 1)
     if slug == 'ubs-services' and 'REACH YOUR LOCAL MANAGER' in text:
-        html = html.replace('href="#popup:myform"', 'href="mailto:service@ubsystem.kz"')
         html = re.sub(r'<div class="el el--text e\d+"[^>]*><div class="a">\[0\d\]</div></div>\n?', '', html)
     if slug == 'about-ubs' and 'Safa Butrous' in text:
         html, css = founder_photo(page, html, css, scope)

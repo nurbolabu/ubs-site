@@ -364,7 +364,11 @@ html[lang="ru"] .acc__text,html[lang="kk"] .acc__text{-webkit-hyphens:auto;hyphe
 .founder{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:70px;align-items:center;margin-bottom:80px}
 .founder__photo{position:relative}
 .founder__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 30px 70px rgba(0,96,136,.16)}
-.founder__name{margin-bottom:10px;font-size:70px;line-height:1;letter-spacing:-1px;text-transform:uppercase}
+.founder__name{margin-bottom:10px;font-size:70px;line-height:1;letter-spacing:-1px;text-transform:uppercase;white-space:nowrap}
+.founder__body{min-width:0;container-type:inline-size}
+.team-acc__title{margin:0 0 40px;font-size:50px;line-height:1.1;text-transform:uppercase}
+@media (max-width:959px){.team-acc__title{font-size:36px;margin-bottom:30px}}
+@media (max-width:479px){.team-acc__title{font-size:28px;margin-bottom:24px}}
 .founder__role{margin-bottom:28px;color:#26262b;font:400 14px/1.5 Arial,sans-serif;text-transform:uppercase}
 .founder__text{max-width:560px;color:#26262b;font:400 16px/1.7 'Montserrat',Arial,sans-serif;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 @media (max-width:1199px){.founder{gap:50px}.founder__name{font-size:52px}}
@@ -396,3 +400,6 @@ html[lang="ru"] .acc__text,html[lang="kk"] .acc__text{-webkit-hyphens:auto;hyphe
 
 /* Zero Block texts marked as headings (seo.HEADINGS): sizes come from the block styles */
 .el>h1.a,.el>h2.a,.el>h3.a{margin:0;font-size:inherit;font-weight:inherit}
+
+/* founder name always on one line: the size follows the column width */
+.founder .founder__name{font-size:min(70px,9.6cqw)}

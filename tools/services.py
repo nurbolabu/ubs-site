@@ -172,9 +172,12 @@ def service_hero(page, html, css, scope):
     for e in texts + [btn, panel]:
         e.decompose()
     card = BeautifulSoup(
-        '<div class="el svc-card" data-anim="fadeinleft" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">'
-        '<div class="svc-card__in"><h1 class="svc-card__title">%s</h1>%s'
-        '</div></div>' % (title, body),
+        # the blurred panel itself never animates: an ancestor with opacity < 1 switches
+        # backdrop-filter off in browsers, so only the texts inside fade in
+        '<div class="el svc-card"><div class="svc-card__in">'
+        '<div data-anim="fadeinleft" data-anim-duration="2" data-anim-distance="20" data-anim-mobile="y">'
+        '<h1 class="svc-card__title">%s</h1>%s'
+        '</div></div></div>' % (title, body),
         'html.parser')
     sec.append(card)
     rules = []

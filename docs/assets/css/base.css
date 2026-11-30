@@ -20,8 +20,10 @@ h1,h2,h3,h4,p{margin:0}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Page fade-in on load (was the page-transition block). */
-body{animation:page-in .4s ease-out both}
-@keyframes page-in{from{opacity:0}to{opacity:1}}
+/* A white veil fades out instead of the body itself: opacity < 1 on an ancestor would switch off
+   backdrop-filter (the frosted panels) until the fade ends. */
+body::before{content:'';position:fixed;inset:0;z-index:2147483647;background:#fff;pointer-events:none;animation:page-in .4s ease-out both}
+@keyframes page-in{from{opacity:1}to{opacity:0;visibility:hidden}}
 
 /* ===== Absolute-positioned sections (former Zero Blocks) ===== */
 .z{position:relative;width:100%;overflow:hidden;-webkit-text-size-adjust:100%}
@@ -71,7 +73,7 @@ body{animation:page-in .4s ease-out both}
 @media (max-width:1199px){[data-anim]:not([data-anim-mobile]){opacity:1;transform:none!important;transition:none}}
 @media (prefers-reduced-motion:reduce){
   [data-anim]{opacity:1!important;transform:none!important;transition:none!important}
-  body{animation:none}
+  body::before{display:none}
   *{scroll-behavior:auto!important}
 }
 html{scroll-behavior:smooth}

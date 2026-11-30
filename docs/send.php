@@ -1,7 +1,10 @@
 <?php
 /**
- * UBS — form handler for hoster.kz (PHP mail()).
- * Receives the consultation forms and e-mails them to MAIL_TO.
+ * UBS — form handler for hoster.kz.
+ * Receives the request forms and e-mails them to MAIL_TO (info@ubsystem.kz).
+ * Sending: PHP mail() of the hosting by default. If letters do not arrive, write the
+ * password of the info@ubsystem.kz mailbox into SMTP_PASS — the script then sends
+ * through the hosting's mail server with authorisation (more reliable, less spam).
  * Answers JSON: {"ok":true} / {"ok":false,"error":"..."}
  */
 declare(strict_types=1);
@@ -18,6 +21,12 @@ const RECIPIENTS = [
 ];
 const MAIL_FROM = 'info@ubsystem.kz';          // must be a real mailbox of ubsystem.kz on the same hosting
 const SITE_NAME = 'UBS website';
+
+// Optional SMTP (leave SMTP_PASS empty to use mail()).
+const SMTP_HOST = 'mail.ubsystem.kz';          // mail server of the hosting for this domain
+const SMTP_PORT = 465;                         // SSL
+const SMTP_USER = 'info@ubsystem.kz';
+const SMTP_PASS = '';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -36,7 +45,7 @@ if (!empty($_POST['website'])) {
     reply(true);
 }
 // simple rate limit: one message per 20 seconds per visitor
-session_start();
+@session_start();
 if (isset($_SESSION['ubs_last']) && time() - $_SESSION['ubs_last'] < 20) {
     reply(false, 'too_fast');
 }
@@ -44,7 +53,8 @@ if (isset($_SESSION['ubs_last']) && time() - $_SESSION['ubs_last'] < 20) {
 function field(string $name, int $max = 200): string {
     $v = isset($_POST[$name]) ? trim((string)$_POST[$name]) : '';
     $v = str_replace(["\r", "\n"], ' ', $v);
-    return mb_substr(strip_tags($v), 0, $max);
+    $v = strip_tags($v);
+    return function_exists('mb_substr') ? mb_substr($v, 0, $max, 'UTF-8') : substr($v, 0, $max);
 }
 
 $name    = field('name', 120);
@@ -91,7 +101,47 @@ $headers = implode("\r\n", [
     'Content-Transfer-Encoding: 8bit',
 ]);
 
-$sent = @mail($mailTo, $subject, $body, $headers, '-f' . MAIL_FROM);
+/** Minimal SMTP client (SSL + AUTH LOGIN), used only when SMTP_PASS is filled in. */
+function smtp_send(string $to, string $subject, string $body, string $headers): bool {
+    $fp = @stream_socket_client('ssl://' . SMTP_HOST . ':' . SMTP_PORT, $errno, $errstr, 15);
+    if (!$fp) {
+        return false;
+    }
+    stream_set_timeout($fp, 15);
+    $read = function () use ($fp): string {
+        $data = '';
+        while (($line = fgets($fp, 515)) !== false) {
+            $data .= $line;
+            if (strlen($line) < 4 || $line[3] === ' ') {
+                break;
+            }
+        }
+        return $data;
+    };
+    $cmd = function (string $c, string $expect) use ($fp, $read): bool {
+        if ($c !== '') {
+            fwrite($fp, $c . "\r\n");
+        }
+        return strncmp($read(), $expect, 3) === 0;
+    };
+    $host = $_SERVER['SERVER_NAME'] ?? 'localhost';
+    $ok = $cmd('', '220') && $cmd('EHLO ' . $host, '250') && $cmd('AUTH LOGIN', '334')
+        && $cmd(base64_encode(SMTP_USER), '334') && $cmd(base64_encode(SMTP_PASS), '235')
+        && $cmd('MAIL FROM:<' . MAIL_FROM . '>', '250') && $cmd('RCPT TO:<' . $to . '>', '250')
+        && $cmd('DATA', '354');
+    if ($ok) {
+        $msg = 'To: <' . $to . ">\r\n" . 'Subject: ' . $subject . "\r\n" . 'Date: ' . date('r') . "\r\n"
+            . $headers . "\r\n\r\n" . str_replace("\n.", "\n..", str_replace("\n", "\r\n", $body));
+        $ok = $cmd($msg . "\r\n.", '250');
+    }
+    $cmd('QUIT', '221');
+    fclose($fp);
+    return $ok;
+}
+
+$sent = SMTP_PASS !== ''
+    ? smtp_send($mailTo, $subject, $body, $headers)
+    : @mail($mailTo, $subject, $body, $headers, '-f' . MAIL_FROM);
 if (!$sent) {
     reply(false, 'mail');
 }
