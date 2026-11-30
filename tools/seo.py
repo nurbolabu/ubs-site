@@ -9,7 +9,7 @@ SEO = {
                'IT outsourcing, warranty and post-warranty service, enterprise hardware and licensed '
                'software for business in Kazakhstan since 1996.'),
         'ru': ('UBS Establishment — IT-услуги, оборудование и ПО в Казахстане',
-               'IT-аутсорсинг, гарантийное и постгарантийное обслуживание, поставка оборудования '
+               'IT-аутсорсинг, гарантийное и послегарантийное обслуживание, поставка оборудования '
                'и лицензионного ПО для бизнеса в Казахстане с 1996 года.'),
         'kk': ('UBS Establishment — Қазақстандағы IT-қызметтер, жабдық және БҚ',
                'IT-аутсорсинг, кепілдік және кепілдіктен кейінгі қызмет көрсету, Қазақстандағы '
@@ -31,7 +31,7 @@ SEO = {
                'IT outsourcing and technical support, warranty and post-warranty service, delivery of IT '
                'equipment and information security for companies in Kazakhstan.'),
         'ru': ('IT-услуги для бизнеса — UBS Establishment',
-               'IT-аутсорсинг и техническая поддержка, гарантийное и постгарантийное обслуживание, '
+               'IT-аутсорсинг и техническая поддержка, гарантийное и послегарантийное обслуживание, '
                'доставка IT-оборудования и информационная безопасность для компаний Казахстана.'),
         'kk': ('Бизнеске арналған IT-қызметтер — UBS Establishment',
                'IT-аутсорсинг және техникалық қолдау, кепілдік және кепілдіктен кейінгі қызмет көрсету, '
@@ -63,7 +63,7 @@ SEO = {
         'en': ('Post-Warranty Service and Office Equipment Repair — UBS',
                'Diagnostics, repair and preventive maintenance of office equipment: we find faults early, '
                'prevent serious breakdowns and extend the service life of your equipment.'),
-        'ru': ('Постгарантийное обслуживание и ремонт оргтехники — UBS',
+        'ru': ('Послегарантийное обслуживание и ремонт оргтехники — UBS',
                'Диагностика, ремонт и профилактика оргтехники: вовремя находим неисправности, '
                'предотвращаем серьёзные поломки и продлеваем срок службы оборудования.'),
         'kk': ('Кепілдіктен кейінгі қызмет және кеңсе техникасын жөндеу — UBS',

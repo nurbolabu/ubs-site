@@ -390,9 +390,9 @@ def convert(rec, ctx, scope_id, overrides=None):
             label = ''
             if not text:
                 if 'st-btn-prev' in custom:
-                    label = ' aria-label="Previous slide"'
+                    label = ' aria-label="%s"' % ctx.text('Previous slide')
                 elif 'st-btn-next' in custom:
-                    label = ' aria-label="Next slide"'
+                    label = ' aria-label="%s"' % ctx.text('Next slide')
             btn_tag = tag if href else 'button'
             type_attr = ' type="button"' if btn_tag == 'button' else ''
             inner = ('<%s class="a"%s%s%s><span class="btn__c">%s<span class="btn__t">%s</span></span>'
