@@ -14,7 +14,11 @@ DirectoryIndex index.html index.php
   RewriteRule ^it-consulting-audit/?$ /it-outsourcing/ [R=301,L]
   RewriteRule ^comprehensive-it-solutions/?$ /warranty-service/ [R=301,L]
   RewriteRule ^certified-service-center/?$ /ubs-services/ [R=301,L]
-  RewriteRule ^(ru|kk)/(it-consulting-audit|comprehensive-it-solutions|certified-service-center)/?$ /$1/ubs-services/ [R=301,L]
+  RewriteRule ^ru/(it-consulting-audit|comprehensive-it-solutions|certified-service-center)/?$ /ubs-services/ [R=301,L]
+  RewriteRule ^(en|kk)/(it-consulting-audit|comprehensive-it-solutions|certified-service-center)/?$ /$1/ubs-services/ [R=301,L]
+
+  # Russian is the main language at the root (Dec 2026): old /ru/ addresses -> root
+  RewriteRule ^ru/?(.*)$ /$1 [R=301,L]
 
   # Pages work with and without the trailing slash
   RewriteCond %{REQUEST_FILENAME} !-f

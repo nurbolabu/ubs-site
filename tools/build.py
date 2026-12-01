@@ -235,13 +235,16 @@ def build_page(slug, src, lang, shared_css):
     return page
 
 
+DEFAULT_LANG = 'ru'  # main language: lives at the site root, the others under /en/ and /kk/
+
+
 def rel_prefix(slug, lang):
-    depth = (0 if lang == 'en' else 1) + (0 if slug == 'index' else 1)
+    depth = (0 if lang == DEFAULT_LANG else 1) + (0 if slug == 'index' else 1)
     return '../' * depth
 
 
 def lang_root(lang):
-    return '' if lang == 'en' else lang + '/'
+    return '' if lang == DEFAULT_LANG else lang + '/'
 
 
 def finalize(text, slug, lang):
@@ -258,6 +261,8 @@ def write_page(page, css_files):
     url = '%s/%s%s' % (SITE_URL, lang_root(lang), '' if slug == 'index' else slug + '/')
     alt = ''.join('<link rel="alternate" hreflang="%s" href="%s%s%s">' % (
         l, rel_prefix(slug, lang), lang_root(l), '' if slug == 'index' else slug + '/') for l in LANGS)
+    alt += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (
+        rel_prefix(slug, lang), '' if slug == 'index' else slug + '/')
     css_links = ''.join('<link rel="stylesheet" href="@/assets/css/%s?v=%s">' % (c, VER) for c in css_files)
     doc = f'''<!DOCTYPE html>
 <html lang="{lang}" data-root="@/">
@@ -326,7 +331,7 @@ def write_extras():
         f.write('User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /v1/\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     with open(os.path.join(DOCS, '404.html'), 'w', encoding='utf8') as f:
         f.write('''<!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -343,8 +348,8 @@ def write_extras():
 <main class="nf">
 <img src="/assets/img/37376665-logo_ubs_new-2.png" alt="UBS" width="220">
 <div class="nf__code grad-title">404</div>
-<p>Page not found · Страница не найдена · Бет табылмады</p>
-<a href="/">UBS — Home</a>
+<p>Страница не найдена · Бет табылмады · Page not found</p>
+<a href="/">UBS — Главная</a>
 </main>
 </body>
 </html>

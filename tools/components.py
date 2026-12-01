@@ -322,7 +322,7 @@ def team(page):
                 name, page.t(p['role']), p['key'], name, page.t('Contact')))
     return f'''<section class="team">
 <div class="container">
-<h2 class="team__title grad-title">{page.t('Sales Department and Service Center')}</h2>
+<h2 class="team__title grad-title"><span class="team__t1">{page.t('Sales Department')}</span> <span class="team__t2">{page.t('and Service Center')}</span></h2>
 <ul class="team__grid">{''.join(cards)}</ul>
 </div>
 </section>'''

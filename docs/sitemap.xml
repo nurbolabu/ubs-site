@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ubsystem.kz/en/</loc></url>
+  <url><loc>https://ubsystem.kz/en/about-ubs/</loc></url>
+  <url><loc>https://ubsystem.kz/en/ubs-services/</loc></url>
+  <url><loc>https://ubsystem.kz/en/it-outsourcing/</loc></url>
+  <url><loc>https://ubsystem.kz/en/warranty-service/</loc></url>
+  <url><loc>https://ubsystem.kz/en/service-support/</loc></url>
+  <url><loc>https://ubsystem.kz/en/delivery/</loc></url>
+  <url><loc>https://ubsystem.kz/en/information-security/</loc></url>
+  <url><loc>https://ubsystem.kz/en/our-partners/</loc></url>
+  <url><loc>https://ubsystem.kz/en/our-clients/</loc></url>
+  <url><loc>https://ubsystem.kz/en/contacts-ubs/</loc></url>
   <url><loc>https://ubsystem.kz/</loc></url>
   <url><loc>https://ubsystem.kz/about-ubs/</loc></url>
   <url><loc>https://ubsystem.kz/ubs-services/</loc></url>
@@ -11,17 +22,6 @@
   <url><loc>https://ubsystem.kz/our-partners/</loc></url>
   <url><loc>https://ubsystem.kz/our-clients/</loc></url>
   <url><loc>https://ubsystem.kz/contacts-ubs/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/about-ubs/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/ubs-services/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/it-outsourcing/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/warranty-service/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/service-support/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/delivery/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/information-security/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/our-partners/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/our-clients/</loc></url>
-  <url><loc>https://ubsystem.kz/ru/contacts-ubs/</loc></url>
   <url><loc>https://ubsystem.kz/kk/</loc></url>
   <url><loc>https://ubsystem.kz/kk/about-ubs/</loc></url>
   <url><loc>https://ubsystem.kz/kk/ubs-services/</loc></url>
