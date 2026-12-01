@@ -271,7 +271,7 @@ body.no-scroll{overflow:hidden}
 .team__t1,.team__t2{display:block}
 .team__t2{padding-left:5.6em}
 @media (min-width:960px){.team .container{container-type:inline-size}.team__title{font-size:min(50px,4.2cqw)}.team__t1,.team__t2{white-space:nowrap}}
-@media (max-width:959px){.team__t2{padding-left:2.5em}}
+@media (max-width:959px){.team__t1,.team__t2{display:inline}.team__t2{padding-left:0}}
 .team__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0;padding:0;list-style:none}
 .team__item{display:flex;flex-direction:column;align-items:flex-start;padding:30px;background:#fff;border-radius:12px}
 .team__name{margin:0 0 10px;color:#26262b;font:400 24px/1.25 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.5px}
@@ -282,7 +282,7 @@ body.no-scroll{overflow:hidden}
 .team__btn .icon-arrow{width:16px;height:16px}
 .team__btn:hover{background:#00a0e3;color:#fff}
 @media (max-width:959px){.team__grid{grid-template-columns:1fr 1fr}.team__title{font-size:32px}}
-@media (max-width:479px){.team__t2{padding-left:1.6em}.team{padding:60px 0 70px}.team__grid{grid-template-columns:1fr}.team__title{font-size:26px;margin-bottom:30px}.team__name{font-size:20px}}
+@media (max-width:479px){.team{padding:60px 0 70px}.team__grid{grid-template-columns:1fr}.team__title{font-size:26px;margin-bottom:30px}.team__name{font-size:20px}}
 
 /* Header navigation: labels never wrap (longer RU / KK words) */
 header.z .el--button .btn__t{white-space:nowrap}
