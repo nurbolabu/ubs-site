@@ -169,7 +169,7 @@ def footer(page):
 <ul class="footer__list">
 <li><a href="{PHONE_HREF}">{PHONE}</a></li>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li>{page.t('Almaty, 050000<br>86 Gogol St.<br>Office (800–806)')}</li>
+<li>{page.t('Almaty, 050000<br>86 Gogol St.<br>Office 800')}</li>
 </ul>
 </div>
 <div class="footer__col">
@@ -233,12 +233,12 @@ def contact_map(page, rec):
     gis = 'https://2gis.kz/almaty/geo/%s%%2C%s?m=%s%%2C%s%%2F17' % (lng, lat, lng, lat)
     yandex = 'https://yandex.kz/maps/?pt=%s,%s&z=17&l=map' % (lng, lat)
     return f'''<section class="contact">
-<div class="contact__map" data-map data-lat="{lat}" data-lng="{lng}" data-popup="UBS · {page.t('Almaty, 050000, 86 Gogol St.,<br>Office (800–806)')}" role="region" aria-label="{page.t('UBS office on the map')}">
+<div class="contact__map" data-map data-lat="{lat}" data-lng="{lng}" data-popup="UBS · {page.t('Almaty, 050000, 86 Gogol St.,<br>Office 800')}" role="region" aria-label="{page.t('UBS office on the map')}">
 <div class="contact__routes"><a href="{gis}" target="_blank" rel="noopener">{page.t('Open in 2GIS')}</a><a href="{yandex}" target="_blank" rel="noopener">{page.t('Open in Yandex Maps')}</a></div>
 </div>
 <div class="contact__card">
 <h1 class="contact__title grad-title">{page.t('Contact us')}</h1>
-<p class="contact__text"><a href="{PHONE_HREF}">{PHONE}</a><br>{landline}<a href="mailto:{EMAIL}">{EMAIL}</a><br>{page.t('Almaty, 050000, 86 Gogol St.,<br>Office (800–806)')}</p>
+<p class="contact__text"><a href="{PHONE_HREF}">{PHONE}</a><br>{landline}<a href="mailto:{EMAIL}">{EMAIL}</a><br>{page.t('Almaty, 050000, 86 Gogol St.,<br>Office 800')}</p>
 {social(30, '#00a0e3', 'social social--contact')}
 </div>
 </section>'''

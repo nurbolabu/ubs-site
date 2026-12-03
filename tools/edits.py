@@ -331,7 +331,9 @@ _HERO_SMALL = ('@media (max-width:959px){#s400963 .e10 .a,#s400963 .e13 .a,#s400
 LANG_CSS = {
     # long single words in the home hero titles: smaller on phones
     'ru': _HERO_SMALL,
-    'kk': _HERO_SMALL,
+    # "Біз қалай жұмыс істейміз" (Delivery, Security): one line on tablets, photo lower on phones
+    'kk': _HERO_SMALL + '@media (min-width:640px) and (max-width:959px){#s380603 .e13 .a,#s440003 .e13 .a{font-size:40px}}'
+                        '@media (max-width:479px){#s380603 .e1,#s440003 .e1{top:124px}}',
 }
 
 
