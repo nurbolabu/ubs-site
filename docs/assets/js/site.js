@@ -756,7 +756,29 @@
     window.addEventListener('scroll', check, { passive: true });
   }
 
+  // Service tiles side by side: the same text height in every card, so the «Learn more» buttons line up
+  function initTiles() {
+    var grids = document.querySelectorAll('.tiles__grid');
+    if (!grids.length) return;
+    function run() {
+      Array.prototype.forEach.call(grids, function (g) {
+        var texts = Array.prototype.slice.call(g.querySelectorAll('.tiles__text'));
+        texts.forEach(function (t) { t.style.minHeight = ''; });
+        var cards = g.querySelectorAll('.tiles__card');
+        if (cards.length < 2 || cards[0].getBoundingClientRect().top !== cards[1].getBoundingClientRect().top) return;
+        var h = Math.max.apply(null, texts.map(function (t) { return t.offsetHeight; }));
+        texts.forEach(function (t) { t.style.minHeight = h + 'px'; });
+      });
+    }
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    window.addEventListener('load', run);
+    var timer;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(run, 100); });
+  }
+
   function init() {
+    initTiles();
     initScrolled();
     initNavLayout();
     initAccordion();

@@ -216,7 +216,7 @@ def tiles(page, rec):
 <div class="tiles__card">
 <span class="tiles__bg" style="background-image:url('{page.asset(bg['data-original'])}')"></span>
 <span class="tiles__overlay"></span>
-<div class="tiles__body"><h3 class="tiles__title">{title}</h3><p class="tiles__descr">{descr}</p>
+<div class="tiles__body"><div class="tiles__text"><h3 class="tiles__title">{title}</h3><p class="tiles__descr">{descr}</p></div>
 <a class="tiles__btn" href="{href}"><span class="icon-arrow" aria-hidden="true"></span>{page.t('Learn more')}<span class="visually-hidden">: {title}</span></a></div>
 </div>
 </li>''')
