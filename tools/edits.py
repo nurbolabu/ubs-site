@@ -52,7 +52,7 @@ REPLACE = {
         'Protecting your enterprise data is a top priority for our specialists. Operating from Almaty, Astana, and Atyrau, our experts integrate robust security protocols into your systems, ensuring your business data remains secure, compliant, and continuously monitored against vulnerabilities.',
     # About: one long block split into paragraphs (client: "clear paragraphs")
     'Since its establishment in 1996, UBS Establishment has aimed to be more than just a technology supplier—it strives to be a strategic and reliable partner in the digital transformation journey of its clients. The company has grown steadily thanks to its commitment to quality and professionalism, along with strong partnerships with the world’s leading IT manufacturers. On this page, you’ll discover our company history, vision, values, and the dedicated teams behind our success—along with detailed information about our branches and long-standing experience serving key sectors across Kazakhstan.':
-        'Since its establishment in 1996, UBS Establishment has aimed to be more than just a technology supplier—it strives to be a strategic and reliable partner in the digital transformation journey of its clients.<br><br>The company has grown steadily thanks to its commitment to quality and professionalism, along with strong partnerships with the world’s leading IT manufacturers.<br><br>On this page, you’ll discover our company history, vision, values, and the dedicated teams behind our success—along with detailed information about our branches and long-standing experience serving key sectors across Kazakhstan.',
+        'Since its establishment in 1996, UBS Establishment has aimed to be more than just a technology supplier—it strives to be a strategic and reliable partner in the digital transformation journey of its clients. At that time, UBS operated under MDS Arabia. In 2009, it became an independent company.<br><br>The company has grown steadily thanks to its commitment to quality and professionalism, along with strong partnerships with the world’s leading IT manufacturers.<br><br>On this page, you’ll discover our company history, vision, values, and the dedicated teams behind our success—along with detailed information about our branches and long-standing experience serving key sectors across Kazakhstan.',
     # Partners page
     'Our Certified Partners Include:': 'Our Partners Include:',
     'Official HP Amplify Member': 'HP Amplify Synergy Partner',
@@ -328,7 +328,8 @@ def _hero_fix(scope):
 
 
 EXTRA_CSS = {
-    'about-ubs': _hero_fix('#s415403'),
+    # About intro: air under the long text before the figures (tablet/phone) and the block edge (960 grid)
+    'about-ubs': _hero_fix('#s415403') + '\n@media (max-width:1199px){#s429203 .e8{padding-bottom:24px}}',
     'our-partners': _hero_fix('#s878003'),
     'our-clients': _hero_fix('#s071503'),
 }
