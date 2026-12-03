@@ -1,5 +1,5 @@
 /* Per-language size/position adjustments for longer RU/KK texts. */
-@media (max-width:959px){html[lang="ru"] #s400963 .e10 .a,html[lang="ru"] #s400963 .e13 .a,html[lang="ru"] #s400963 .e14 .a{font-size:30px}}@media (max-width:639px){html[lang="ru"] #s400963 .e10 .a,html[lang="ru"] #s400963 .e13 .a,html[lang="ru"] #s400963 .e14 .a{font-size:23px}}
+@media (max-width:959px){html[lang="ru"] #s400963 .e10 .a,html[lang="ru"] #s400963 .e13 .a,html[lang="ru"] #s400963 .e14 .a{font-size:30px}}@media (max-width:639px){html[lang="ru"] #s400963 .e10 .a,html[lang="ru"] #s400963 .e13 .a,html[lang="ru"] #s400963 .e14 .a{font-size:23px}}@media (min-width:1200px){html[lang="ru"] #s429203 .e6 .a{font-size:60px}}
 @media (max-width:959px){html[lang="kk"] #s400963 .e10 .a,html[lang="kk"] #s400963 .e13 .a,html[lang="kk"] #s400963 .e14 .a{font-size:30px}}@media (max-width:639px){html[lang="kk"] #s400963 .e10 .a,html[lang="kk"] #s400963 .e13 .a,html[lang="kk"] #s400963 .e14 .a{font-size:23px}}@media (min-width:640px) and (max-width:959px){html[lang="kk"] #s380603 .e13 .a,html[lang="kk"] #s440003 .e13 .a{font-size:40px}}@media (max-width:479px){html[lang="kk"] #s380603 .e1,html[lang="kk"] #s440003 .e1{top:124px}}
 /* Why-us number marks above titles below 1200 px (every language) */
 @media (max-width:1199px){#s072903 .e9{top:calc(544px - 24px);left:calc(50% - 480px + 90px)}}
