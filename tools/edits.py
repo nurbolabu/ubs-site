@@ -238,6 +238,16 @@ def shift_block(css, scope, dy, grow=None):
     return ''.join(out)
 
 
+def button_only_link(html):
+    """Service cards: only the «Learn more» button is a link (not the card, title or text)."""
+    m = re.search(r'<div class="el el--button[^"]*"[^>]*><a class="a" href="([^"]+)"', html)
+    if not m:
+        return html
+    href = re.escape(m.group(1))
+    html = re.sub(r'(<div class="el el--shape[^"]*"[^>]*>)<a class="a" href="[^"#]*"></a>', r'\1<div class="a"></div>', html)
+    return re.sub(r'<a href="%s"[^>]*>(.*?)</a>' % href, r'\1', html, flags=re.S)
+
+
 def on_zero(page, n, rec, html, css):
     """Called for every positioned (non-header) section; n = its order on the page."""
     slug = page.slug
@@ -259,6 +269,8 @@ def on_zero(page, n, rec, html, css):
                           lambda m: 'src="%sassets/img/team/%s" alt="%s"' % (m.group(1) or '', new, page.t(who)), html)
     if slug == 'about-ubs' and 'ABOUT UBS' in text.upper() and 'Since its establishment' in text:
         html = html.replace('UBS Establishment', FULL_NAME, 1)
+    if slug == 'ubs-services':
+        html = button_only_link(html)
     if slug == 'ubs-services' and 'REACH YOUR LOCAL MANAGER' in text:
         html = re.sub(r'<div class="el el--text e\d+"[^>]*><div class="a">\[0\d\]</div></div>\n?', '', html)
     if slug == 'about-ubs' and 'Safa Butrous' in text:

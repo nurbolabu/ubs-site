@@ -213,12 +213,12 @@ def tiles(page, rec):
         title = page.t(_txt(a))
         descr = page.t(_txt(col.select_one('.t-card__descr')))
         cards.append(f'''<li class="tiles__item">
-<a class="tiles__card" href="{href}">
+<div class="tiles__card">
 <span class="tiles__bg" style="background-image:url('{page.asset(bg['data-original'])}')"></span>
 <span class="tiles__overlay"></span>
-<span class="tiles__body"><span class="tiles__title">{title}</span><span class="tiles__descr">{descr}</span>
-<span class="tiles__btn"><span class="icon-arrow" aria-hidden="true"></span>{page.t('Learn more')}</span></span>
-</a>
+<div class="tiles__body"><h3 class="tiles__title">{title}</h3><p class="tiles__descr">{descr}</p>
+<a class="tiles__btn" href="{href}"><span class="icon-arrow" aria-hidden="true"></span>{page.t('Learn more')}<span class="visually-hidden">: {title}</span></a></div>
+</div>
 </li>''')
     return '<section class="tiles"><ul class="container tiles__grid">%s</ul></section>' % ''.join(cards)
 

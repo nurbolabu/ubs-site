@@ -133,18 +133,18 @@ body.no-scroll{overflow:hidden}
 /* ===== Service tiles (Delivery / Information Security) ===== */
 .tiles{padding-bottom:135px;background-image:linear-gradient(.764turn,#fff 0%,#ebf8fe 100%)}
 .tiles__grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:0 auto;list-style:none}
-.tiles__card{position:relative;display:flex;align-items:center;aspect-ratio:1/.714;overflow:hidden;border-radius:22px;color:#fff;text-decoration:none;transform:translateZ(0)}
+.tiles__card{position:relative;display:flex;align-items:center;aspect-ratio:1/.714;overflow:hidden;border-radius:22px;color:#fff;cursor:default;transform:translateZ(0)}
 .tiles__bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .45s ease-in-out}
 .tiles__overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.6))}
 .tiles__body{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:20px 40px}
-.tiles__title{font:600 36px/1.23 'Montserrat',Arial,sans-serif}
-.tiles__descr{margin-top:20px;font:400 16px/1.55 'Montserrat',Arial,sans-serif}
-.tiles__btn{display:inline-flex;align-items:center;gap:8px;height:35px;margin-top:25px;padding:0 15px;border:1px solid #fff;border-radius:32px;font:600 13px 'Montserrat',Arial,sans-serif;opacity:0;transform:translateY(-20px);transition:all .2s ease-in-out}
+.tiles__title{margin:0;color:#fff;font:600 36px/1.23 'Montserrat',Arial,sans-serif}
+.tiles__descr{margin:20px 0 0;font:400 16px/1.55 'Montserrat',Arial,sans-serif}
+.tiles__btn{display:inline-flex;align-items:center;gap:8px;height:35px;margin-top:25px;padding:0 15px;border:1px solid #fff;border-radius:32px;color:#fff;font:600 13px 'Montserrat',Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
 .tiles__btn .icon-arrow{width:16px;height:16px}
-.tiles__card:hover .tiles__bg,.tiles__card:focus-visible .tiles__bg{transform:scale(1.05)}
-.tiles__card:hover .tiles__btn,.tiles__card:focus-visible .tiles__btn{opacity:1;transform:none}
+.tiles__btn:hover,.tiles__btn:focus-visible{background:#fff;color:#00a0e3}
+.tiles__card:has(.tiles__btn:hover) .tiles__bg,.tiles__card:has(.tiles__btn:focus-visible) .tiles__bg{transform:scale(1.05)}
 @media (max-width:1199px){.tiles__title{font-size:32px}.tiles__descr{font-size:14px}}
-@media (max-width:959px){.tiles__grid{grid-template-columns:1fr}.tiles__card{aspect-ratio:auto;min-height:270px}.tiles__body{padding:40px}.tiles__btn{opacity:1;transform:none}}
+@media (max-width:959px){.tiles__grid{grid-template-columns:1fr}.tiles__card{aspect-ratio:auto;min-height:270px}.tiles__body{padding:40px}}
 @media (max-width:639px){.tiles{padding-bottom:90px}.tiles__grid{gap:20px}.tiles__body{padding:20px}.tiles__title{font-size:28px}}
 
 /* ===== Clients ===== */
