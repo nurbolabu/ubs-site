@@ -23,7 +23,9 @@ const MAIL_FROM = 'info@ubsystem.kz';          // must be a real mailbox of ubsy
 const SITE_NAME = 'UBS website';
 
 // Optional SMTP (leave SMTP_PASS empty to use mail()).
-const SMTP_HOST = 'mail.ubsystem.kz';          // mail server of the hosting for this domain
+// hoster.kz: SSL needs the hosting server name, not mail.ubsystem.kz — it is in the browser
+// address bar when you are in Plesk, e.g. pkz22.hoster.kz (yours may differ)
+const SMTP_HOST = 'pkz22.hoster.kz';
 const SMTP_PORT = 465;                         // SSL
 const SMTP_USER = 'info@ubsystem.kz';
 const SMTP_PASS = '';
